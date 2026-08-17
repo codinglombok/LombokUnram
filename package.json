@@ -1,0 +1,109 @@
+{
+  "name": "lombokunram",
+  "version": "0.3.0",
+  "description": "The TypeScript-native computer vision library. Zero bloat. Pure speed.",
+  "type": "module",
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./image": {
+      "types": "./dist/core/image/index.d.ts",
+      "import": "./dist/core/image/index.js",
+      "require": "./dist/core/image/index.cjs"
+    },
+    "./color": {
+      "types": "./dist/core/color/index.d.ts",
+      "import": "./dist/core/color/index.js",
+      "require": "./dist/core/color/index.cjs"
+    },
+    "./io": {
+      "types": "./dist/core/io/index.d.ts",
+      "import": "./dist/core/io/index.js",
+      "require": "./dist/core/io/index.cjs"
+    },
+    "./filter": {
+      "types": "./dist/core/filter/index.d.ts",
+      "import": "./dist/core/filter/index.js",
+      "require": "./dist/core/filter/index.cjs"
+    },
+    "./feature": {
+      "types": "./dist/core/feature/index.d.ts",
+      "import": "./dist/core/feature/index.js",
+      "require": "./dist/core/feature/index.cjs"
+    },
+    "./geometry": {
+      "types": "./dist/core/geometry/index.d.ts",
+      "import": "./dist/core/geometry/index.js",
+      "require": "./dist/core/geometry/index.cjs"
+    },
+    "./decode": {
+      "types": "./dist/core/decode/index.d.ts",
+      "import": "./dist/core/decode/index.js",
+      "require": "./dist/core/decode/index.cjs"
+    },
+    "./match": {
+      "types": "./dist/core/match/index.d.ts",
+      "import": "./dist/core/match/index.js",
+      "require": "./dist/core/match/index.cjs"
+    },
+    "./motion": {
+      "types": "./dist/core/motion/index.d.ts",
+      "import": "./dist/core/motion/index.js",
+      "require": "./dist/core/motion/index.cjs"
+    },
+    "./analyze": {
+      "types": "./dist/core/analyze/index.d.ts",
+      "import": "./dist/core/analyze/index.js",
+      "require": "./dist/core/analyze/index.cjs"
+    },
+    "./pipeline": {
+      "types": "./dist/pipeline/index.d.ts",
+      "import": "./dist/pipeline/index.js",
+      "require": "./dist/pipeline/index.cjs"
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "dev": "tsup --watch",
+    "test": "vitest",
+    "test:ui": "vitest --ui",
+    "bench": "vitest bench",
+    "lint": "tsc --noEmit",
+    "prepublishOnly": "npm run build && npm run test"
+  },
+  "keywords": [
+    "computer-vision",
+    "image-processing",
+    "opencv",
+    "typescript",
+    "qr-code",
+    "barcode",
+    "edge-detection",
+    "contour-detection",
+    "feature-detection"
+  ],
+  "author": "CodingLombok",
+  "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/codinglombok/LombokUnram.git"
+  },
+  "homepage": "https://github.com/codinglombok/LombokUnram#readme",
+  "devDependencies": {
+    "@types/node": "^20.14.0",
+    "typescript": "^5.5.0",
+    "tsup": "^8.1.0",
+    "vitest": "^1.6.0",
+    "tinybench": "^2.8.0"
+  }
+}

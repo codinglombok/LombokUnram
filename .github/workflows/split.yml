@@ -1,0 +1,64 @@
+name: Mirror repository
+
+# Pushes a full, exact mirror (all branches + tags + history) of this repo
+# to a secondary remote every time main is updated, plus a weekly safety
+# run and an on-demand button. Typical uses: a backup remote, a GitLab
+# mirror, or an internal/private copy that tracks GitHub 1:1.
+#
+# Required repo secrets (Settings → Secrets and variables → Actions):
+#   MIRROR_REMOTE_URL   e.g. https://gitlab.com/codinglombok/LombokUnram.git
+#   MIRROR_REMOTE_TOKEN a push-capable token/PAT for that remote
+#
+# If the target remote uses SSH instead of HTTPS+token, replace the
+# "Configure mirror remote" step below with an ssh-agent + deploy-key
+# setup (see commented alternative at the bottom of this file).
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  schedule:
+    - cron: "0 3 * * 1"   # weekly Monday 03:00 UTC safety sync
+  workflow_dispatch: {}    # manual "Run workflow" button
+
+permissions:
+  contents: read
+
+jobs:
+  mirror:
+    name: Push mirror
+    runs-on: ubuntu-latest
+    if: github.repository == 'codinglombok/LombokUnram'
+    steps:
+      - name: Checkout full history
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0   # full history — a shallow clone can't be mirrored
+          fetch-tags: true
+
+      - name: Configure mirror remote (HTTPS + token)
+        env:
+          MIRROR_REMOTE_URL: ${{ secrets.MIRROR_REMOTE_URL }}
+          MIRROR_REMOTE_TOKEN: ${{ secrets.MIRROR_REMOTE_TOKEN }}
+        run: |
+          if [ -z "$MIRROR_REMOTE_URL" ] || [ -z "$MIRROR_REMOTE_TOKEN" ]; then
+            echo "::error::MIRROR_REMOTE_URL and/or MIRROR_REMOTE_TOKEN secrets are not set — see comments in split.yml"
+            exit 1
+          fi
+          # Inject the token into the remote URL without ever printing it.
+          AUTH_URL=$(echo "$MIRROR_REMOTE_URL" | sed -E "s#https://#https://x-access-token:${MIRROR_REMOTE_TOKEN}@#")
+          git remote add mirror "$AUTH_URL"
+
+      - name: Push exact mirror
+        run: |
+          git push mirror --mirror --force
+
+# ── SSH alternative (use instead of the two steps above) ──────────────────
+# - name: Set up SSH deploy key
+#   uses: webfactory/ssh-agent@v0.9.0
+#   with:
+#     ssh-private-key: ${{ secrets.MIRROR_SSH_PRIVATE_KEY }}
+# - name: Push exact mirror
+#   run: |
+#     git remote add mirror git@gitlab.com:codinglombok/LombokUnram.git
+#     git push mirror --mirror --force
